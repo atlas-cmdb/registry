@@ -1,0 +1,7 @@
+{
+	"name": "IP Address Management",
+	"description": "Subnet overview for the assets in a chosen subnet category, with a dashboard widget.",
+	"publisher": "datalab",
+	"homepage": "https://github.com/atlas-cmdb/extensions/tree/main/packages/ip-address",
+	"icon": "diagram-3"
+}
