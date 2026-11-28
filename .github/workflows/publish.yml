@@ -1,0 +1,56 @@
+name: publish
+
+# Builds and signs index.json and deploys it to Pages. Runs on every change and weekly, so the
+# index is re-signed long before it expires (30 days).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: registry }
+      - uses: actions/checkout@v5
+        with: { repository: atlas-cmdb/extension-sdk, path: extension-sdk }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci && npm run build
+        working-directory: extension-sdk
+      - name: Build and sign the index
+        working-directory: registry
+        env:
+          REGISTRY_KEY: ${{ secrets.ATLAS_REGISTRY_KEY }}
+          ATLAS_EXT: ${{ github.workspace }}/extension-sdk/packages/extension-sdk/dist/cli.js
+        run: |
+          test -n "$REGISTRY_KEY" || { echo "ATLAS_REGISTRY_KEY is not set"; exit 1; }
+          printf '%s' "$REGISTRY_KEY" > "$RUNNER_TEMP/registry.key"
+          node "$ATLAS_EXT" registry build . --key "$RUNNER_TEMP/registry.key" --out public
+          rm "$RUNNER_TEMP/registry.key"
+          node "$ATLAS_EXT" registry verify public/index.json --pub keys/registry.pub
+          mkdir -p public/schema
+          cp ../extension-sdk/packages/extension-sdk/atlas-extension.schema.json public/schema/
+          cp ../extension-sdk/packages/extension-sdk/atlas-index.schema.json public/schema/
+          cp site/index.html public/index.html
+          cp keys/registry.pub public/registry.pub
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: registry/public }
+      - id: deploy
+        uses: actions/deploy-pages@v4

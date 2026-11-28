@@ -1,0 +1,3 @@
+[
+	{ "repo": "atlas-cmdb/extensions", "publisher": "datalab", "packages": ["ip-address"] }
+]

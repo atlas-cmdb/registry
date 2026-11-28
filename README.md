@@ -1,0 +1,48 @@
+# Atlas extension registry
+
+The official, signed index of [Atlas](https://github.com/atlas-cmdb) extensions, served at
+<https://registry.atlas-cmdb.com/index.json>. This repository holds **only the index**: extension
+code lives in its authors' repositories (official ones in
+[atlas-cmdb/extensions](https://github.com/atlas-cmdb/extensions)); the index references their
+releases by URL, size, sha256 and package digest.
+
+## Trust
+
+- `index.json.sig` signs `atlas-index-v1\n<sha256 of index.json>` with the registry key. Atlas pins
+  the public key ([`keys/registry.pub`](keys/registry.pub), key id `8911c5270c75f6ae`) in its code
+  and never trusts a key fetched from this site.
+- Every package is also signed by its publisher. `publishers.json` lists the publisher keys; Atlas
+  accepts them only for packages installed from this registry.
+- The index has a monotonically increasing `serial` (Atlas refuses older ones) and expires after
+  30 days (Atlas installs nothing from an expired index). The publish workflow re-signs weekly.
+- A compromise of DNS or Pages can block updates, but cannot get code onto instances.
+
+## Layout
+
+```
+registry.json                  { "name": "atlas-cmdb" }
+publishers.json                publisher id → name and ed25519 public keys
+sources.json                   repositories whose releases are synced
+packages/<id>/package.json     name, description, publisher, homepage, icon
+packages/<id>/<version>.json   one entry per published version; never edited
+site/index.html                the landing page
+keys/registry.pub              the registry's public key
+```
+
+## Publishing a version
+
+1. Tag a release in the source repository (`<id>-v<version>`); its CI builds the image and the
+   signed `.atlasx` and attaches it to the release.
+2. The hourly **sync releases** workflow verifies the package against the publisher's keys, adds
+   `packages/<id>/<version>.json` and opens a pull request.
+3. Review the entry (scopes, image) and merge. **publish** builds, signs and deploys the index.
+
+To withdraw a version, set `"yanked": true` in its entry: Atlas no longer offers or auto-updates
+to it, existing installs keep running.
+
+Third-party extensions are added the same way: their repository goes in `sources.json` and their
+publisher key in `publishers.json`, both by pull request.
+
+## Secrets
+
+- `ATLAS_REGISTRY_KEY`: the registry's ed25519 private key (PEM), used by **publish** only.

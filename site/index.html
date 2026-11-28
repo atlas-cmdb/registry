@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Atlas extension registry</title>
+		<style>
+			body {
+				font: 16px/1.5 system-ui, sans-serif;
+				max-width: 46rem;
+				margin: 3rem auto;
+				padding: 0 1rem;
+				color: #1f2328;
+			}
+			code {
+				background: #f3f4f6;
+				padding: 0.1rem 0.3rem;
+				border-radius: 0.25rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Atlas extension registry</h1>
+		<p>
+			The official, signed index of extensions for
+			<a href="https://github.com/atlas-cmdb">Atlas</a>. Atlas instances read it from
+			<code>index.json</code> and verify <code>index.json.sig</code> against the registry key pinned
+			in Atlas, never against a key fetched from here.
+		</p>
+		<ul id="packages">
+			<li>Loading…</li>
+		</ul>
+		<p>
+			<a href="index.json">index.json</a> · <a href="index.json.sig">index.json.sig</a> ·
+			<a href="registry.pub">registry.pub</a> ·
+			<a href="schema/atlas-extension.schema.json">manifest schema</a> ·
+			<a href="schema/atlas-index.schema.json">index schema</a> ·
+			<a href="https://github.com/atlas-cmdb/atlas-cmdb.github.io">source</a>
+		</p>
+		<script>
+			fetch('index.json')
+				.then((response) => response.json())
+				.then((index) => {
+					const list = document.getElementById('packages');
+					list.replaceChildren();
+					for (const [id, pkg] of Object.entries(index.packages)) {
+						const item = document.createElement('li');
+						const title = document.createElement('strong');
+						title.textContent = `${pkg.name} `;
+						const meta = document.createElement('code');
+						meta.textContent = `${id} ${pkg.versions[0]?.version ?? ''}`;
+						const text = document.createElement('div');
+						text.textContent = `${pkg.description ?? ''} (${index.publishers[pkg.publisher]?.name ?? pkg.publisher})`;
+						item.append(title, meta, text);
+						list.append(item);
+					}
+					if (!list.children.length) list.textContent = 'No packages yet.';
+				})
+				.catch(() => (document.getElementById('packages').textContent = 'index.json could not be loaded.'));
+		</script>
+	</body>
+</html>
