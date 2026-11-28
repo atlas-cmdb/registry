@@ -1,0 +1,15 @@
+{
+	"version": "1.0.0",
+	"atlasApi": "^1.1",
+	"url": "https://github.com/atlas-cmdb/extensions/releases/download/redfish-v1.0.0/redfish-1.0.0.atlasx",
+	"sha256": "7ef02e15c54ed40014887ee4bdc9a26248db4b3fd302bfd8f22bfdd328e09594",
+	"size": 28348,
+	"digest": "cb6f34972a7c6316e58c2b6b6a3702d6cc6de39c2a48c548df05053bb6bc36f8",
+	"scopes": [
+		"agent:redfish.get",
+		"agent:credentials",
+		"asset:read"
+	],
+	"image": "ghcr.io/atlas-cmdb/redfish@sha256:8f3927a712d6efc486c2701f32e81e1582fa774fae752a1611a903e288e6689d",
+	"published_at": "2026-11-28T20:09:17Z"
+}
