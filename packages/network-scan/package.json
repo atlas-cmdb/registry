@@ -1,0 +1,7 @@
+{
+	"name": "Network Scan",
+	"description": "Discovers reachable devices by pinging IPv4 or IPv6 ranges from an Atlas agent in your network, with reachability and latency per address matched to assets.",
+	"publisher": "datalab",
+	"homepage": "https://github.com/atlas-cmdb/extensions/tree/main/packages/network-scan",
+	"icon": "radar"
+}

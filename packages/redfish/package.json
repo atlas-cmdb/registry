@@ -1,0 +1,7 @@
+{
+	"name": "Redfish",
+	"description": "Discovers physical systems behind Redfish-compatible BMCs through an Atlas agent in your network, and shows live power, health and thermal readings.",
+	"publisher": "datalab",
+	"homepage": "https://github.com/atlas-cmdb/extensions/tree/main/packages/redfish",
+	"icon": "hdd-network"
+}
