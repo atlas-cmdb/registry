@@ -27,11 +27,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { path: registry }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { repository: atlas-cmdb/extension-sdk, path: extension-sdk }
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - run: npm ci && npm run build
         working-directory: extension-sdk
@@ -59,7 +59,7 @@ jobs:
           commit=$(gh run list -R atlas-cmdb/device-templates --workflow publish.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')
           test -n "$commit" || { echo "no successful device-templates build"; exit 1; }
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: atlas-cmdb/device-templates
           ref: ${{ steps.templates.outputs.commit }}
@@ -72,8 +72,8 @@ jobs:
         run: |
           npm ci
           npm run build -- --base-url https://registry.atlas-cmdb.com/device-templates/ --out ../registry/public/device-templates
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: registry/public }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
