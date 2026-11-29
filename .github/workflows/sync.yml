@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: sync
@@ -46,3 +47,15 @@ jobs:
 
             Review the version entries (scopes, image) before merging: merging publishes them to
             every Atlas instance that trusts this registry.
+      # The device library is published by publish; start it when device-templates has a newer
+      # successful build than the one served.
+      - name: Device library update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh run list -R atlas-cmdb/device-templates --workflow publish.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')
+          served=$(curl -fsS https://registry.atlas-cmdb.com/device-templates/version.json | jq -r .commit || true)
+          echo "latest $latest, served $served"
+          if [ -n "$latest" ] && [ "$latest" != "$served" ]; then
+            gh workflow run publish.yml -R "$GITHUB_REPOSITORY"
+          fi

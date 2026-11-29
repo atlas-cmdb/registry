@@ -6,6 +6,11 @@ code lives in its authors' repositories (official ones in
 [atlas-cmdb/extensions](https://github.com/atlas-cmdb/extensions)); the index references their
 releases by URL, size, sha256 and package digest.
 
+The same site serves the [Atlas device library](https://github.com/atlas-cmdb/device-templates) at
+<https://registry.atlas-cmdb.com/device-templates/>. **publish** builds it from the last
+device-templates commit whose Build workflow succeeded; the hourly **sync releases** starts
+**publish** when there is a newer one than the served `device-templates/version.json`.
+
 ## Trust
 
 - `index.json.sig` signs `atlas-index-v1\n<sha256 of index.json>` with the registry key. Atlas pins

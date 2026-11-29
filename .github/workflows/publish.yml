@@ -1,7 +1,9 @@
 name: publish
 
-# Builds and signs index.json and deploys it to Pages. Runs on every change and weekly, so the
-# index is re-signed long before it expires (30 days).
+# Builds and signs index.json, adds the device library (atlas-cmdb/device-templates at the last
+# commit its Build workflow succeeded on) under device-templates/, and deploys it all to Pages.
+# Runs on every change, weekly, so the index is re-signed long before it expires (30 days), and
+# when sync sees a new device-templates build.
 on:
   push:
     branches: [main]
@@ -49,6 +51,27 @@ jobs:
           cp ../extension-sdk/packages/extension-sdk/atlas-index.schema.json public/schema/
           cp site/index.html public/index.html
           cp keys/registry.pub public/registry.pub
+      - name: Device library commit
+        id: templates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(gh run list -R atlas-cmdb/device-templates --workflow publish.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')
+          test -n "$commit" || { echo "no successful device-templates build"; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          repository: atlas-cmdb/device-templates
+          ref: ${{ steps.templates.outputs.commit }}
+          path: device-templates
+      - name: Build the device library
+        working-directory: device-templates
+        env:
+          # version.json records this commit (build.mjs reads GITHUB_SHA first)
+          GITHUB_SHA: ${{ steps.templates.outputs.commit }}
+        run: |
+          npm ci
+          npm run build -- --base-url https://registry.atlas-cmdb.com/device-templates/ --out ../registry/public/device-templates
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with: { path: registry/public }
