@@ -1,6 +1,9 @@
 name: sync releases
 
 # New releases of the source repositories become a pull request; merging it publishes them.
+# The sources start this workflow themselves when they have something new (their
+# notify-registry workflow, with a REGISTRY_DISPATCH_TOKEN). The hourly schedule is a fallback:
+# GitHub often skips scheduled runs.
 on:
   schedule:
     - cron: '17 * * * *'

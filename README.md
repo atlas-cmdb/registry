@@ -8,8 +8,15 @@ releases by URL, size, sha256 and package digest.
 
 The same site serves the [Atlas device library](https://github.com/atlas-cmdb/device-templates) at
 <https://registry.atlas-cmdb.com/device-templates/>. **publish** builds it from the last
-device-templates commit whose Build workflow succeeded; the hourly **sync releases** starts
-**publish** when there is a newer one than the served `device-templates/version.json`.
+device-templates commit whose Build workflow succeeded; **sync releases** starts **publish** when
+there is a newer one than the served `device-templates/version.json`.
+
+**sync releases** runs as soon as a source has something new: device-templates (after a
+successful Build on main) and atlas-cmdb/extensions (after a release) start it with their
+`notify-registry` workflow. It also runs hourly as a fallback, but GitHub often skips scheduled
+runs, so don't rely on the schedule alone. The source repositories need a
+`REGISTRY_DISPATCH_TOKEN` secret: a fine-grained token with *Actions: read and write* on
+atlas-cmdb/registry only. Without it they warn and leave the work to the schedule.
 
 ## Trust
 
@@ -38,8 +45,8 @@ keys/registry.pub              the registry's public key
 
 1. Tag a release in the source repository (`<id>-v<version>`); its CI builds the image and the
    signed `.atlasx` and attaches it to the release.
-2. The hourly **sync releases** workflow verifies the package against the publisher's keys, adds
-   `packages/<id>/<version>.json` and opens a pull request.
+2. **sync releases** (started by the release, or hourly) verifies the package against the
+   publisher's keys, adds `packages/<id>/<version>.json` and opens a pull request.
 3. Review the entry (scopes, image) and merge. **publish** builds, signs and deploys the index.
 
 To withdraw a version, set `"yanked": true` in its entry: Atlas no longer offers or auto-updates
