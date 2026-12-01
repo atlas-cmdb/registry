@@ -14,9 +14,10 @@ there is a newer one than the served `device-templates/version.json`.
 **sync releases** runs as soon as a source has something new: device-templates (after a
 successful Build on main) and atlas-cmdb/extensions (after a release) start it with their
 `notify-registry` workflow. It also runs hourly as a fallback, but GitHub often skips scheduled
-runs, so don't rely on the schedule alone. The source repositories need a
-`REGISTRY_DISPATCH_TOKEN` secret: a fine-grained token with *Actions: read and write* on
-atlas-cmdb/registry only. Without it they warn and leave the work to the schedule.
+runs, so don't rely on the schedule alone. They do it with the **Atlas registry sync** GitHub
+App (*Actions: read and write*, installed on this repository only): each source repository has
+its Client ID in the `REGISTRY_APP_CLIENT_ID` variable and a private key in the
+`REGISTRY_APP_PRIVATE_KEY` secret. Without them they warn and leave the work to the schedule.
 
 ## Trust
 
