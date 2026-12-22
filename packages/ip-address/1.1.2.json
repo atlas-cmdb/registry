@@ -1,0 +1,14 @@
+{
+	"version": "1.1.2",
+	"atlasApi": "^1.0",
+	"url": "https://github.com/atlas-cmdb/extensions/releases/download/ip-address-v1.1.2/ip-address-1.1.2.atlasx",
+	"sha256": "dac3f9e60de095d4bdc4b0e19e651aadb0c1bdbbc8d19c60a56675fb9ea4f408",
+	"size": 42152,
+	"digest": "eb6e06211ff476dfcf145b95b036e0b8698e75a5d07e272cb1834ce6fceb2d87",
+	"scopes": [
+		"category:read",
+		"asset:read"
+	],
+	"image": "ghcr.io/atlas-cmdb/ip-address@sha256:1774f7551b1357826950e9372425a84afd66797377957af143238b3ca8355994",
+	"published_at": "2026-12-22T14:09:42Z"
+}
