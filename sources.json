@@ -1,3 +1,19 @@
 [
-	{ "repo": "atlas-cmdb/extensions", "publisher": "datalab", "packages": ["ip-address", "network-scan", "redfish", "zammad"] }
+	{
+		"repo": "atlas-cmdb/extensions",
+		"publisher": "datalab",
+		"packages": [
+			"aws",
+			"azure",
+			"endpoints",
+			"hypervisors",
+			"ip-address",
+			"kubernetes",
+			"network",
+			"network-scan",
+			"redfish",
+			"sbom",
+			"zammad"
+		]
+	}
 ]
