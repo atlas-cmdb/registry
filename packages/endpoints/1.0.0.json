@@ -1,0 +1,18 @@
+{
+	"version": "1.0.0",
+	"atlasApi": "^1.6",
+	"url": "https://github.com/atlas-cmdb/extensions/releases/download/endpoints-v1.0.0/endpoints-1.0.0.atlasx",
+	"sha256": "ce2e313abbc80d340bb856d86b950ce08beb5474298965726a1b190ab753d1a2",
+	"size": 40730,
+	"digest": "057520266b31bd0e34d8ff4cb732e944223018cc676127e9e8926e20fbd788a8",
+	"scopes": [
+		"category:read",
+		"asset:read",
+		"asset:write",
+		"assets:reconcile",
+		"net:host:login.microsoftonline.com:443",
+		"net:host:graph.microsoft.com:443"
+	],
+	"image": "ghcr.io/atlas-cmdb/endpoints@sha256:17f564a044f99771f6c9b27d55fb11e4260359d83dc220b998fe607bb6248297",
+	"published_at": "2026-12-22T12:49:04Z"
+}
