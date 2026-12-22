@@ -1,0 +1,15 @@
+{
+	"version": "1.2.1",
+	"atlasApi": "^1.6",
+	"url": "https://github.com/atlas-cmdb/extensions/releases/download/network-scan-v1.2.1/network-scan-1.2.1.atlasx",
+	"sha256": "2b8da841c05d0d004a4d2029e03a8e5841f58560760fb6a0079e5cf49fdea49a",
+	"size": 43600,
+	"digest": "e1995cd8860005c72e46a64a3d98613d9c00d3107dc6e76a7a286a7462874099",
+	"scopes": [
+		"agent:net.ping",
+		"asset:read",
+		"assets:reconcile"
+	],
+	"image": "ghcr.io/atlas-cmdb/network-scan@sha256:a5d0f2ab76f1ce9c79234a8a238c47285ba4ff516a2e2d49aa767ef903def820",
+	"published_at": "2026-12-22T13:32:18Z"
+}
