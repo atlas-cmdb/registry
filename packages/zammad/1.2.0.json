@@ -1,0 +1,20 @@
+{
+	"version": "1.2.0",
+	"atlasApi": "^1.1",
+	"url": "https://github.com/atlas-cmdb/extensions/releases/download/zammad-v1.2.0/zammad-1.2.0.atlasx",
+	"sha256": "57a8dc2fb56c2a992681485d7656b2e430829259e21dcce8d95087e7a546c14f",
+	"size": 53769,
+	"digest": "7153e08b5ad011a005bab054034cb75ef7a36ba88744f608a3e6571e657fbcca",
+	"scopes": [
+		"net:setting:url",
+		"agent:http.request",
+		"agent:credentials",
+		"asset:read",
+		"category:read",
+		"member:read",
+		"organization:read"
+	],
+	"image": "ghcr.io/atlas-cmdb/zammad@sha256:24086680d77536b261af867559ce829742deefb33b8d7c036413e5adf38c2a09",
+	"isolation": "per-organization",
+	"published_at": "2026-12-22T12:57:59Z"
+}
