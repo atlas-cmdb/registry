@@ -1,0 +1,7 @@
+{
+	"name": "Software components",
+	"description": "Imports CycloneDX SBOMs onto applications, and answers which applications use a library, in which version.",
+	"publisher": "datalab",
+	"homepage": "https://github.com/atlas-cmdb/extensions/tree/main/packages/sbom",
+	"icon": "box-seam"
+}

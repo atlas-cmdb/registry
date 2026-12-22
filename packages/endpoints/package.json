@@ -1,0 +1,7 @@
+{
+	"name": "Endpoints and software",
+	"description": "Registers laptops, desktops and servers from Microsoft Intune or osquery, with the software installed on them.",
+	"publisher": "datalab",
+	"homepage": "https://github.com/atlas-cmdb/extensions/tree/main/packages/endpoints",
+	"icon": "laptop"
+}
